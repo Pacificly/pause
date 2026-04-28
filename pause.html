@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Une pause — Loult</title>
+<meta name="description" content="Quelques minutes de retrait, puis tu retournes sur Loult." />
+<meta name="robots" content="noindex" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:        #0d1518;
+    --bg-soft:   #14201f;
+    --ink:       #ece4d2;
+    --ink-soft:  rgba(236, 228, 210, 0.66);
+    --ink-faint: rgba(236, 228, 210, 0.32);
+    --rule:      rgba(236, 228, 210, 0.10);
+    --accent:    #c9a96e;            /* warm amber */
+    --accent-d:  #a88846;
+    --teal:      #6e9a96;            /* lake color, used very sparingly */
+
+    --display: "Fraunces", "Iowan Old Style", "Hoefler Text", Georgia, serif;
+    --body:    "Fraunces", "Iowan Old Style", "Hoefler Text", Georgia, serif;
+
+    --hero-img: url("overloult1.jpg");
+
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-optical-sizing: auto;
+    font-weight: 380;
+    font-size: clamp(17px, 1.05vw + 14px, 20px);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* selection */
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ─── HERO ─────────────────────────────────────────────────────── */
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero__image {
+    position: absolute; inset: 0;
+    z-index: -2;
+    background: var(--hero-img) center/cover no-repeat, #0e2329;
+    animation: kenburns 80s var(--ease) infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes kenburns {
+    0%   { transform: scale(1.00) translate3d(0,0,0); }
+    100% { transform: scale(1.10) translate3d(-1.4%, -1.2%, 0); }
+  }
+
+  .hero__veil {
+    position: absolute; inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom,
+        rgba(13,21,24,.42) 0%,
+        rgba(13,21,24,.18) 28%,
+        rgba(13,21,24,.30) 60%,
+        rgba(13,21,24,.92) 100%);
+  }
+
+  .hero__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .hero__brand {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    text-decoration: none;
+    color: var(--ink);
+    opacity: .82;
+    transition: opacity .4s var(--ease);
+  }
+  .hero__brand:hover { opacity: 1; }
+
+  .hero__brand img {
+    height: 38px; width: auto;
+    filter: drop-shadow(0 2px 12px rgba(0,0,0,.5));
+  }
+
+  .hero__brand-label {
+    font-family: var(--body);
+    font-weight: 380;
+    font-size: .82rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    border-left: 1px solid rgba(236,228,210,.35);
+    padding-left: .9rem;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .hero__chip {
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: .45rem .85rem;
+    border: 1px solid rgba(236,228,210,.22);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hero__center {
+    align-self: center;
+    padding: 2rem clamp(1.25rem, 6vw, 4rem);
+    max-width: 36rem;
+  }
+
+  .hero__title {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-weight: 320;
+    font-size: clamp(3.2rem, 9vw, 6.8rem);
+    line-height: .95;
+    letter-spacing: -.025em;
+    margin: 0 0 1.5rem;
+    font-style: italic;
+    text-shadow: 0 4px 30px rgba(0,0,0,.4);
+    opacity: 0;
+    animation: rise 1.6s var(--ease) .35s forwards;
+  }
+
+  .hero__lede {
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    line-height: 1.55;
+    color: rgba(236,228,210,.85);
+    margin: 0;
+    max-width: 30rem;
+    opacity: 0;
+    animation: rise 1.6s var(--ease) .8s forwards;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero__foot {
+    padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 4vh, 3rem);
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    animation: fadein 2s var(--ease) 1.6s forwards;
+  }
+
+  @keyframes fadein { to { opacity: .7; } }
+
+  .hero__scroll {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+    transition: opacity .3s var(--ease);
+  }
+  .hero__scroll-line {
+    width: 1px;
+    height: 38px;
+    background: linear-gradient(to bottom, transparent, var(--ink) 50%, transparent);
+    animation: scrollpulse 2.6s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes scrollpulse {
+    0%, 100% { transform: scaleY(.5); opacity: .35; }
+    50%      { transform: scaleY(1);  opacity: 1; }
+  }
+
+  /* ─── SECTION FRAME ────────────────────────────────────────────── */
+
+  main { display: block; }
+
+  section {
+    padding: clamp(5rem, 14vh, 9rem) clamp(1.5rem, 6vw, 3rem);
+  }
+
+  .wrap {
+    max-width: 38rem;
+    margin: 0 auto;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.4s var(--ease), transform 1.4s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .eyebrow {
+    font-family: var(--body);
+    font-size: .7rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .eyebrow::before {
+    content: "";
+    height: 1px;
+    width: 32px;
+    background: var(--ink-faint);
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    font-weight: 350;
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin: 0 0 1.8rem;
+    color: var(--ink);
+  }
+  h2 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--accent);
+  }
+
+  p { margin: 0 0 1.2rem; }
+  p.dim { color: var(--ink-soft); }
+  p:last-child { margin-bottom: 0; }
+
+  .rule {
+    height: 1px;
+    background: var(--rule);
+    margin: 0 auto;
+    max-width: 38rem;
+  }
+
+  /* ─── ACKNOWLEDGE ──────────────────────────────────────────────── */
+
+  .acknowledge .wrap > p {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 60;
+    font-weight: 360;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    line-height: 1.55;
+  }
+
+  /* ─── BREATH ───────────────────────────────────────────────────── */
+
+  .breath { text-align: center; }
+  .breath .wrap { max-width: 32rem; }
+
+  .breath__stage {
+    --size: clamp(220px, 38vw, 320px);
+    position: relative;
+    margin: 3rem auto 2.4rem;
+    width: var(--size);
+    height: var(--size);
+    display: grid;
+    place-items: center;
+  }
+
+  .breath__halo,
+  .breath__orb {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    will-change: transform, opacity;
+  }
+
+  .breath__halo {
+    background: radial-gradient(circle at 50% 50%,
+      rgba(201,169,110, .16) 0%,
+      rgba(201,169,110, .04) 45%,
+      transparent 72%);
+    animation: breath 10s ease-in-out infinite;
+    transform: scale(.5);
+  }
+
+  .breath__orb {
+    background: radial-gradient(circle at 38% 35%,
+      rgba(236,228,210,.14) 0%,
+      rgba(201,169,110,.22) 38%,
+      rgba(201,169,110,.05) 70%,
+      transparent 88%);
+    border: 1px solid rgba(236,228,210,.10);
+    box-shadow:
+      inset 0 0 60px rgba(201,169,110,.08),
+      0 0 80px rgba(201,169,110,.06);
+    animation: breath 10s ease-in-out infinite;
+    transform: scale(.55);
+  }
+
+  @keyframes breath {
+    0%   { transform: scale(.55); opacity: .55; }
+    40%  { transform: scale(1.0); opacity: 1; }   /* 4s inhale */
+    100% { transform: scale(.55); opacity: .55; } /* 6s exhale */
+  }
+
+  .breath__phase {
+    position: absolute;
+    font-family: var(--display);
+    font-style: italic;
+    font-variation-settings: "opsz" 60;
+    font-weight: 320;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    color: var(--ink);
+    letter-spacing: .04em;
+    pointer-events: none;
+  }
+  .breath__phase--in  { animation: phaseIn  10s ease-in-out infinite; }
+  .breath__phase--out { animation: phaseOut 10s ease-in-out infinite; }
+
+  @keyframes phaseIn {
+    0%   { opacity: 0; }
+    8%   { opacity: 1; }
+    35%  { opacity: 1; }
+    42%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes phaseOut {
+    0%, 42%  { opacity: 0; }
+    50%      { opacity: 1; }
+    92%      { opacity: 1; }
+    100%     { opacity: 0; }
+  }
+
+  .breath__caption {
+    color: var(--ink-soft);
+    font-size: .95rem;
+    max-width: 26rem;
+    margin: 0 auto;
+  }
+
+  /* ─── GROUNDING ────────────────────────────────────────────────── */
+
+  .grounding { text-align: center; }
+  .grounding .wrap { max-width: 30rem; }
+
+  .ground__progress {
+    display: flex;
+    justify-content: center;
+    gap: 1.1rem;
+    margin: 2.5rem 0 1.4rem;
+    font-family: var(--display);
+    font-variation-settings: "opsz" 60;
+    font-style: italic;
+  }
+  .ground__progress span {
+    width: 1.6rem;
+    color: var(--ink-faint);
+    transition: color .6s var(--ease), transform .6s var(--ease);
+    font-size: 1.3rem;
+  }
+  .ground__progress span.active {
+    color: var(--accent);
+    transform: scale(1.12);
+  }
+  .ground__progress span.done {
+    color: var(--ink-soft);
+  }
+
+  .ground__step {
+    min-height: 7rem;
+    display: grid;
+    place-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .ground__count {
+    font-family: var(--display);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-weight: 300;
+    font-size: clamp(3.4rem, 9vw, 5.5rem);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: .4rem;
+  }
+
+  .ground__prompt {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  .ground__step.fade { animation: stepfade .9s var(--ease); }
+  @keyframes stepfade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .ground__done {
+    font-family: var(--display);
+    font-style: italic;
+    font-variation-settings: "opsz" 60;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: .8rem;
+  }
+
+  /* ─── BUTTONS ──────────────────────────────────────────────────── */
+
+  .btn {
+    appearance: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: .82rem;
+    font-weight: 420;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border: 1px solid rgba(236,228,210,.30);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .5s var(--ease);
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1;
+  }
+  .btn:hover {
+    background: rgba(236,228,210,.06);
+    border-color: rgba(236,228,210,.55);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .btn--ghost {
+    border-color: rgba(236,228,210,.18);
+    color: var(--ink-soft);
+  }
+
+  .btn--accent {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn--accent:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* ─── PHILOSOPHY ───────────────────────────────────────────────── */
+
+  .philo .wrap > p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .philo blockquote {
+    font-family: var(--display);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-weight: 300;
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    line-height: 1.45;
+    margin: 2.5rem 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 1px solid var(--accent);
+    color: var(--ink);
+  }
+
+  /* ─── RETURN ───────────────────────────────────────────────────── */
+
+  .return {
+    text-align: center;
+  }
+
+  .return__gate {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 2.2s var(--ease), transform 2.2s var(--ease);
+  }
+  body.unlocked .return__gate {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .return__waiting {
+    color: var(--ink-faint);
+    font-style: italic;
+    font-size: .95rem;
+    transition: opacity .8s var(--ease);
+  }
+  body.unlocked .return__waiting { opacity: 0; height: 0; overflow: hidden; }
+
+  .return h2 { margin-bottom: 1rem; }
+
+  .return p { margin-bottom: 2.4rem; color: var(--ink-soft); }
+
+  /* ─── FOOTER ───────────────────────────────────────────────────── */
+
+  footer {
+    padding: 3rem 2rem 4rem;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: .75rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--rule);
+  }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px dotted var(--ink-faint); }
+  footer a:hover { color: var(--ink); }
+
+  /* ─── REDUCED MOTION FALLBACKS ─────────────────────────────────── */
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__image { animation: none; transform: scale(1.04); }
+    .breath__halo, .breath__orb { animation: none; transform: scale(.85); opacity: .7; }
+    .breath__phase--in { opacity: 1; }
+    .breath__phase--out { display: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ─── SMALL SCREENS ────────────────────────────────────────────── */
+
+  @media (max-width: 520px) {
+    .hero__brand-label { display: none; }
+    .hero__title { font-size: clamp(3rem, 14vw, 4.5rem); }
+    .breath__phase { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero" aria-label="Bienvenue">
+    <div class="hero__image" aria-hidden="true"></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <nav class="hero__nav">
+      <a class="hero__brand" href="https://loult.family/">
+        <img src="https://loult.family/static/img/logo.svg" alt="Loult" />
+        <span class="hero__brand-label">Loult&nbsp;·&nbsp;Family</span>
+      </a>
+      <span class="hero__chip">Une pause de bibw.</span>
+    </nav>
+
+    <div class="hero__center">
+      <h1 class="hero__title">Une pause de bibw.</h1>
+      <p class="hero__lede">
+        Tu n'as pas été banniw, tu es juste invité à prendre un moment pour toi dans l'OverLoult, le temps que ça redescende. Tu retournes sur Loult quand tu veux.
+      </p>
+    </div>
+
+    <div class="hero__foot">
+      <a class="hero__scroll" href="#breathe" aria-label="Continuer plus bas">
+        <span>Descends quand tu es prêt(e)</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="acknowledge">
+      <div class="wrap reveal">
+        <p class="eyebrow">D'abord</p>
+        <h2>Quelque chose s'est <em>tendu</em>.</h2>
+        <p>
+          Ça arrive. Iciw, partouw. Personne ne te demande de t'expliquer, ni de t'excuser, ni même de comprendre tout de suite. Cette page n'est pas une sanction. Juste un coin tranquille où poser quelques minutes ce que tu portais en arrivant.
+        </p>
+        <p class="dim">
+          Tout en bas, tu trouveras un ptiw bouton pour repartir. Il s'allume après un moment. En attendant, si tu veux : il y a deux petites choses à essayer.
+        </p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="breath" id="breathe">
+      <div class="wrap reveal">
+        <p class="eyebrow">Une</p>
+        <h2>Le <em>cercle</em>.</h2>
+
+        <div class="breath__stage" aria-hidden="true">
+          <div class="breath__halo"></div>
+          <div class="breath__orb"></div>
+          <span class="breath__phase breath__phase--in">inspire</span>
+          <span class="breath__phase breath__phase--out">expire</span>
+        </div>
+
+        <p class="breath__caption">
+          Quatre secondes en t'élargissant avec lui. Six en relâchant. Pas besoin de bien faire, laisse simplement la respiration s'aligner sur le mouvement. Trois ou quatre cycles suffisent.
+        </p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="grounding" id="ground">
+      <div class="wrap reveal">
+        <p class="eyebrow">Deux</p>
+        <h2>Reviens dans <em>la pièce</em>.</h2>
+
+        <div class="ground__progress" aria-hidden="true">
+          <span data-step="0" class="active">5</span>
+          <span data-step="1">4</span>
+          <span data-step="2">3</span>
+          <span data-step="3">2</span>
+          <span data-step="4">1</span>
+        </div>
+
+        <div class="ground__step fade" id="groundStep" aria-live="polite">
+          <div>
+            <div class="ground__count" id="groundCount">5</div>
+            <div class="ground__prompt" id="groundPrompt">choses que tu peux <em>voir</em> autour de toi</div>
+          </div>
+        </div>
+
+        <button class="btn" id="groundNext" type="button">Suivant</button>
+
+        <div id="groundDone" hidden style="margin-top:2rem">
+          <div class="ground__done">Voilà. Tu es làw.</div>
+          <p class="dim" style="font-size:.95rem">Le bouton de retour est dégriséw en bas de la page.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="philo">
+      <div class="wrap reveal">
+        <p class="eyebrow">Pourquoi l'OverLoult</p>
+        <h2>L'arrière-cour&nbsp;est <em>fragile</em>.</h2>
+
+        <p>
+          Loult, c'est beaucoup de bruit, beaucoup de chaos, beaucoup de création, parfois même quelque chose de beau. C'est habitable parce que les gens y reviennent, c'est habitable parce que personne les gens l'aiment.
+        </p>
+
+        <blockquote>
+          Quand le ton monte, ça déchire un peu le tissu pour tout le monde, pas seulement pour la personne en face.
+        </blockquote>
+
+        <p>
+          Un retrait court vaut souvent mieux qu'un bannissement long. C'est moins une punition qu'un geste pour préserver l'endroit, et toi, accessoirement. Tu n'as rien à signer, rien à promettre. Reviens quand tu te sens d'attaque, c'est twe.
+        </p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="return">
+      <div class="wrap reveal">
+        <p class="eyebrow">Quand tu es prêt(e)</p>
+
+        <div class="return__waiting" id="waitingNote">
+          Le bouton apparaît dans un instant.
+        </div>
+
+        <div class="return__gate">
+          <h2>Tu peux <em>retourner</em>.</h2>
+          <p>Personne ne t'attend pour faire quoi que ce soit en particulier.</p>
+          <a class="btn btn--accent" href="https://loult.family/">Retourner sur Loult</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>Loult · Family — <a href="https://loult.family/">loult.family</a></div>
+  </footer>
+
+<script>
+  // ── Reveal on scroll ────────────────────────────────────────────
+  (function() {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // ── Grounding 5-4-3-2-1 ────────────────────────────────────────
+  (function() {
+    const steps = [
+      { n: 5, prompt: "choses que tu peux <em>voir</em> autour de toi" },
+      { n: 4, prompt: "choses que tu peux <em>toucher</em> du bout des doigts" },
+      { n: 3, prompt: "sons que tu peux <em>entendre</em>" },
+      { n: 2, prompt: "odeurs ou parfums <em>autour</em> de toi" },
+      { n: 1, prompt: "saveur dans <em>ta bouche</em>" }
+    ];
+    let i = 0;
+    const stepEl = document.getElementById('groundStep');
+    const countEl = document.getElementById('groundCount');
+    const promptEl = document.getElementById('groundPrompt');
+    const nextBtn = document.getElementById('groundNext');
+    const doneEl = document.getElementById('groundDone');
+    const dots = document.querySelectorAll('.ground__progress span');
+
+    function paintDots() {
+      dots.forEach((d, idx) => {
+        d.classList.remove('active', 'done');
+        if (idx < i) d.classList.add('done');
+        else if (idx === i) d.classList.add('active');
+      });
+    }
+
+    nextBtn.addEventListener('click', () => {
+      i++;
+      if (i >= steps.length) {
+        // Complete
+        stepEl.style.opacity = 0;
+        nextBtn.style.display = 'none';
+        setTimeout(() => {
+          stepEl.hidden = true;
+          doneEl.hidden = false;
+          unlock();
+        }, 350);
+        dots.forEach(d => { d.classList.remove('active'); d.classList.add('done'); });
+        return;
+      }
+      const s = steps[i];
+      stepEl.classList.remove('fade');
+      // force reflow to restart animation
+      void stepEl.offsetWidth;
+      stepEl.classList.add('fade');
+      countEl.textContent = s.n;
+      promptEl.innerHTML = s.prompt;
+      if (i === steps.length - 1) nextBtn.textContent = "Terminé";
+      paintDots();
+    });
+  })();
+
+  // ── Unlock the return button ───────────────────────────────────
+  // Either after grounding completes, or after a soft delay.
+  function unlock() {
+    document.body.classList.add('unlocked');
+  }
+  // Fallback delay: 2 minutes 30s — long enough that the page does
+  // some work, short enough to never feel like a sentence.
+  setTimeout(unlock, 150000);
+</script>
+
+</body>
+</html>
